@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Colores base ───────────────────────────────── */
+    --background: 240 33% 96%;
+    --foreground: 240 25% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 25% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 25% 18%;
+
+    --primary: 250 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 20% 93%;
+    --secondary-foreground: 240 25% 25%;
+
+    --muted: 240 20% 93%;
+    --muted-foreground: 240 10% 52%;
+
+    --accent: 250 84% 94%;
+    --accent-foreground: 250 84% 40%;
+
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 20% 87%;
+    --input: 240 20% 87%;
+    --ring: 250 84% 60%;
+
+    /* ── Clay radius generoso ───────────────────────── */
+    --radius: 1rem;
+
+    /* ── Sombras clay (coloreadas, gruesas) ─────────── */
+    --shadow-clay-sm:    4px 4px 0px 0px rgba(99,91,199,0.18);
+    --shadow-clay:       6px 6px 0px 0px rgba(99,91,199,0.20);
+    --shadow-clay-lg:    8px 8px 0px 0px rgba(99,91,199,0.22);
+    --shadow-clay-xl:   10px 10px 0px 0px rgba(99,91,199,0.24);
+    --shadow-clay-red:   6px 6px 0px 0px rgba(220,38,38,0.20);
+    --shadow-clay-amber: 6px 6px 0px 0px rgba(217,119,6,0.20);
+    --shadow-clay-green: 6px 6px 0px 0px rgba(16,185,129,0.20);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  body {
+    @apply font-sans text-foreground;
+    /* Fondo clay: gradiente suave con textura de malla */
+    background-color: hsl(240, 33%, 96%);
+    background-image:
+      radial-gradient(at 20% 15%, hsla(250, 90%, 90%, 0.45) 0px, transparent 55%),
+      radial-gradient(at 80% 10%, hsla(210, 90%, 88%, 0.35) 0px, transparent 50%),
+      radial-gradient(at 10% 85%, hsla(280, 80%, 90%, 0.30) 0px, transparent 50%),
+      radial-gradient(at 90% 90%, hsla(180, 80%, 88%, 0.30) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* ── Utilitarios clay reutilizables ────────────────────────── */
+@layer utilities {
+  .clay {
+    background: white;
+    border-radius: var(--radius);
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-clay), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
+  .clay-sm {
+    background: white;
+    border-radius: 0.75rem;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-clay-sm), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
+  .clay-lg {
+    background: white;
+    border-radius: 1.5rem;
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: var(--shadow-clay-lg), inset 0 1px 0 rgba(255,255,255,0.9);
+  }
+
+  .clay-brand {
+    background: linear-gradient(135deg, #7c6cf0 0%, #5b4de6 100%);
+    border-radius: var(--radius);
+    border: 2px solid rgba(255,255,255,0.3);
+    box-shadow: 6px 6px 0px 0px rgba(67,56,202,0.40), inset 0 1px 0 rgba(255,255,255,0.25);
+    color: white;
+  }
+
+  .clay-inset {
+    background: hsl(240, 25%, 93%);
+    border-radius: 0.75rem;
+    border: 2px solid rgba(255,255,255,0.6);
+    box-shadow: inset 3px 3px 6px rgba(160,150,220,0.25), inset 0 1px 0 rgba(255,255,255,0.7);
+  }
+
+  /* hover elevación */
+  .clay-hover {
+    transition: box-shadow 0.18s ease, transform 0.18s ease;
+  }
+  .clay-hover:hover {
+    box-shadow: var(--shadow-clay-lg), inset 0 1px 0 rgba(255,255,255,0.9);
+    transform: translateY(-2px);
+  }
+
+  /* animación de entrada */
+  .clay-appear {
+    animation: clay-in 0.35s cubic-bezier(.22,1,.36,1) both;
+  }
+}
+
+@keyframes clay-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
