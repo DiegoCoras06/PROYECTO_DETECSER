@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
   LayoutDashboard, GraduationCap, BookOpen, Bell,
   FileBarChart, UserCog, LogOut, School,
@@ -25,12 +25,13 @@ const ROLE_LABEL: Record<UserRole, string> = {
 }
 
 export default function Layout() {
+  const navigate = useNavigate()
   const { role, fullName, clearAuth } = useAuthStore()
   const visibleItems = NAV_ITEMS.filter(item => role && item.roles.includes(role))
 
   const handleLogout = () => {
-    clearAuth()                        // limpia token del store + localStorage
-    window.location.href = '/login'    // recarga completa → PublicRoute ve token=null → muestra login
+    clearAuth()
+    navigate('/login', { replace: true })
   }
 
   return (
